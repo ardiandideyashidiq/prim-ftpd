@@ -158,6 +158,13 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
 
         SharedPreferences prefs = LoadPrefsUtil.getPrefs(this);
         prefs.registerOnSharedPreferenceChangeListener(this);
+
+        // Show first-launch onboarding & permissions setup (skip on Android TV / Leanback)
+        if (savedInstanceState == null
+                && !(this instanceof LeanbackActivity)
+                && !prefs.getBoolean(OnboardingActivity.PREF_KEY_ONBOARDING_DONE, false)) {
+            startActivity(new android.content.Intent(this, OnboardingActivity.class));
+        }
     }
 
     private boolean onBottomNavSelected(@NonNull MenuItem item) {

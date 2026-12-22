@@ -36,7 +36,9 @@ public class ToolsFragment extends Fragment {
                 openTool(new PubKeyAuthKeysFragment(), getString(R.string.pubkeyAuthKeysHeading)));
         bindCard(view, R.id.cardToolCleanSpace, 120L, () ->
                 openTool(new CleanSpaceFragment(), getString(R.string.iconCleanSpace)));
-        bindCard(view, R.id.cardToolAbout, 160L, () ->
+        bindCard(view, R.id.cardToolPermissions, 160L, () ->
+                startActivity(new android.content.Intent(requireContext(), OnboardingActivity.class)));
+        bindCard(view, R.id.cardToolAbout, 200L, () ->
                 openTool(new AboutFragment(), getString(R.string.iconAbout)));
 
         return view;

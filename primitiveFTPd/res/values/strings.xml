@@ -217,4 +217,25 @@
     <string name="permissions_label">Permissions</string>
     <string name="qr_card_title">Scan to Connect</string>
     <string name="qr_card_subtitle">Point your FTP/SFTP client scanner at this code</string>
+
+    <!-- Onboarding & First-Launch Permissions -->
+    <string name="onboarding_title">Welcome to\nPrimitive FTPd</string>
+    <string name="onboarding_subtitle">Grant a few permissions so your FTP/SFTP server can access files and stay running reliably in the background.</string>
+    <string name="onboarding_perm_storage_title">Storage Access</string>
+    <string name="onboarding_perm_storage_desc">Required to read, upload, and share files on your device.</string>
+    <string name="onboarding_perm_notifications_title">Notifications</string>
+    <string name="onboarding_perm_notifications_desc">Shows server status and quick stop controls while running.</string>
+    <string name="onboarding_perm_battery_title">Background Activity</string>
+    <string name="onboarding_perm_battery_desc">Prevents Android from pausing the server when your screen is off.</string>
+    <string name="onboarding_perm_media_title">Media Location</string>
+    <string name="onboarding_perm_media_desc">Allows reading original metadata and EXIF info for media files.</string>
+    <string name="onboarding_grant">Allow</string>
+    <string name="onboarding_granted">Allowed</string>
+    <string name="onboarding_grant_all">Allow Missing Permissions</string>
+    <string name="onboarding_continue">Get Started</string>
+    <string name="onboarding_skip">Skip for now</string>
+    <string name="onboarding_progress_fmt">%1$d of %2$d permissions granted</string>
+    <string name="onboarding_all_granted">All permissions ready!</string>
+    <string name="tool_title_permissions">Permissions Setup</string>
+    <string name="tool_desc_permissions">Review storage, notifications, and background access</string>
 </resources>

@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- gives users the option to grant by pm, see GH#445 -->
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"
@@ -123,6 +124,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/filepicker_provider_paths" />
         </provider>
+
+        <activity
+            android:theme="@style/PrimFtpdDeviceTheme"
+            android:name=".ui.OnboardingActivity"
+            android:label="@string/app_name"
+            android:exported="false" />
 
         <activity
             android:theme="@style/PrimFtpdDeviceTheme"
