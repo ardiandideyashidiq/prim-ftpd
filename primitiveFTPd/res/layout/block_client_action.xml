@@ -1,43 +1,70 @@
 <merge
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- label -->
-    <TextView
-        android:id="@+id/clientActionsLabel"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        android:text="@string/clientActionsLabel"
-        />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <!-- content -->
-    <TextView
-        android:id="@+id/clientActionsLine1"
-        android:layout_width="fill_parent"
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_m3_history"
+            app:tint="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/clientActionsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+            android:textStyle="bold"
+            android:text="@string/clientActionsLabel" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:textIsSelectable="true"
-        tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0"
-        />
-    <TextView
-        android:id="@+id/clientActionsLine2"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:visibility="gone"
-        android:textIsSelectable="true"
-        tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0"
-        />
-    <TextView
-        android:id="@+id/clientActionsLine3"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:visibility="gone"
-        android:textIsSelectable="true"
-        tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0"
-        />
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_m3e_badge"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/clientActionsLine1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:typeface="monospace"
+            android:textIsSelectable="true"
+            tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0" />
+
+        <TextView
+            android:id="@+id/clientActionsLine2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:typeface="monospace"
+            android:textIsSelectable="true"
+            tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0" />
+
+        <TextView
+            android:id="@+id/clientActionsLine3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:typeface="monospace"
+            android:textIsSelectable="true"
+            tools:text="2024-10-12 14:00:01 FS FTP 192.168.154.195 LIST_DIR /storage/emulated/0" />
+    </LinearLayout>
 </merge>

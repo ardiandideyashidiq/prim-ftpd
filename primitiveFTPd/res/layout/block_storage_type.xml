@@ -5,97 +5,142 @@
     <LinearLayout
         android:id="@+id/storageContainer"
         android:orientation="vertical"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        >
-        <TextView
-            android:id="@+id/storageTypeLabel"
-            android:layout_width="fill_parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp"
-            android:text="@string/storageType"
-            />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_m3_folder"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/storageTypeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textStyle="bold"
+                android:text="@string/storageType" />
+        </LinearLayout>
+
         <RadioGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:orientation="vertical"
             android:id="@+id/radioGroupStorage">
-            <RadioButton android:id="@+id/radioStoragePlain"
+
+            <RadioButton
+                android:id="@+id/radioStoragePlain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/m3e_radio_min_height"
+                android:paddingHorizontal="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:text="@string/storageTypePlainV2"
                 android:nextFocusUp="@+id/fallbackButtonToggleServer"
                 android:nextFocusLeft="@+id/fallbackButtonToggleServer"
-                android:nextFocusRight="@+id/keyFingerprintsLabel"
-                />
-            <RadioButton android:id="@+id/radioStorageRoot"
+                android:nextFocusRight="@+id/keyFingerprintsLabel" />
+
+            <RadioButton
+                android:id="@+id/radioStorageRoot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/m3e_radio_min_height"
+                android:paddingHorizontal="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:text="@string/storageTypeRoot"
                 android:nextFocusLeft="@+id/radioStoragePlain"
-                android:nextFocusRight="@+id/keyFingerprintsLabel"
-                />
-            <RadioButton android:id="@+id/radioStorageSaf"
+                android:nextFocusRight="@+id/keyFingerprintsLabel" />
+
+            <RadioButton
+                android:id="@+id/radioStorageSaf"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/m3e_radio_min_height"
+                android:paddingHorizontal="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:text="@string/storageTypeSaf"
                 android:nextFocusLeft="@+id/radioStorageRoot"
-                android:nextFocusRight="@+id/keyFingerprintsLabel"
-                />
-            <RadioButton android:id="@+id/radioStorageRoSaf"
+                android:nextFocusRight="@+id/keyFingerprintsLabel" />
+
+            <RadioButton
+                android:id="@+id/radioStorageRoSaf"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/m3e_radio_min_height"
+                android:paddingHorizontal="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:text="@string/storageTypeRoSaf"
                 android:nextFocusLeft="@+id/radioStorageSaf"
-                android:nextFocusRight="@+id/keyFingerprintsLabel"
-                />
-            <RadioButton android:id="@+id/radioStorageVirtual"
+                android:nextFocusRight="@+id/keyFingerprintsLabel" />
+
+            <RadioButton
+                android:id="@+id/radioStorageVirtual"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/m3e_radio_min_height"
+                android:paddingHorizontal="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:text="@string/storageTypeVirtual"
                 android:nextFocusLeft="@+id/radioStorageRoSaf"
                 android:nextFocusRight="@+id/keyFingerprintsLabel"
                 android:nextFocusDown="@+id/keyFingerprintsLabel"
-                android:nextFocusForward="@+id/keyFingerprintsLabel"
-                />
+                android:nextFocusForward="@+id/keyFingerprintsLabel" />
         </RadioGroup>
     </LinearLayout>
+
     <TextView
         android:id="@+id/safExplainHeading"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:text="@string/safExplainHeading"
-        android:textStyle="bold"
-        />
+        android:textStyle="bold" />
+
     <TextView
         android:id="@+id/safExplain"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:text="@string/safExplainV2"
-        />
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:text="@string/safExplainV2" />
+
     <TextView
         android:id="@+id/safUriLabel"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
+        android:layout_marginTop="12dp"
         android:text="@string/selectedSafUri"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
         android:textStyle="bold"
-        android:visibility="gone"
-        />
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/safUri"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_m3e_badge"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
         android:visibility="gone"
         android:textIsSelectable="false"
         android:selectAllOnFocus="true"
-        app:drawableRightCompat="?attr/iconRefresh"
-        />
+        app:drawableEndCompat="?attr/iconRefresh" />
 
 </merge>

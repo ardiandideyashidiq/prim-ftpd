@@ -2,101 +2,126 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- key fingerprints -->
-    <TextView
-        android:id="@+id/keyFingerprintsLabel"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        android:text="@string/fingerprintsLabel"
-        app:drawableRightCompat="?attr/iconRefresh"
-        android:drawablePadding="4dp"
-        android:focusable="true"
-        android:background="@drawable/label_custom"
-        android:nextFocusLeft="@+id/radioStorageVirtual"
-        android:nextFocusUp="@+id/radioStorageVirtual"
-        android:nextFocusRight="@+id/allKeysFingerprintsLabel"
-        android:nextFocusDown="@+id/allKeysFingerprintsLabel"
-        android:nextFocusForward="@+id/allKeysFingerprintsLabel"
-        />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <!-- all keys fingerprints -->
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_m3_key"
+            app:tint="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/keyFingerprintsLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+            android:textStyle="bold"
+            android:text="@string/fingerprintsLabel"
+            app:drawableEndCompat="?attr/iconRefresh"
+            android:drawablePadding="8dp"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:nextFocusLeft="@+id/radioStorageVirtual"
+            android:nextFocusUp="@+id/radioStorageVirtual"
+            android:nextFocusRight="@+id/allKeysFingerprintsLabel"
+            android:nextFocusDown="@+id/allKeysFingerprintsLabel"
+            android:nextFocusForward="@+id/allKeysFingerprintsLabel" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_m3e_badge"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- MD5 -->
+        <TextView
+            android:id="@+id/keyFingerprintMd5Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:focusable="false" />
+        <TextView
+            android:id="@+id/keyFingerprintMd5TextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:typeface="monospace"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textIsSelectable="true"
+            android:selectAllOnFocus="true"
+            android:focusable="false" />
+
+        <!-- SHA1 -->
+        <TextView
+            android:id="@+id/keyFingerprintSha1Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:focusable="false" />
+        <TextView
+            android:id="@+id/keyFingerprintSha1TextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:typeface="monospace"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textIsSelectable="true"
+            android:selectAllOnFocus="true"
+            android:focusable="false" />
+
+        <!-- SHA256 -->
+        <TextView
+            android:id="@+id/keyFingerprintSha256Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:focusable="false" />
+        <TextView
+            android:id="@+id/keyFingerprintSha256TextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:typeface="monospace"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textIsSelectable="true"
+            android:selectAllOnFocus="true"
+            android:focusable="false" />
+    </LinearLayout>
+
+    <!-- All keys fingerprints pill link -->
     <TextView
         android:id="@+id/allKeysFingerprintsLabel"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="12dp"
+        android:minHeight="48dp"
+        android:gravity="center"
+        android:background="@drawable/bg_m3e_pill"
         android:text="@string/allKeysFingerprintsLabel"
-        android:drawablePadding="4dp"
-        android:textColor="@color/blueIcon"
-        android:background="@drawable/label_custom"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        android:focusable="true"
         android:nextFocusLeft="@+id/keyFingerprintsLabel"
         android:nextFocusUp="@+id/keyFingerprintsLabel"
         android:nextFocusDown="@+id/fallbackButtonToggleServer"
         android:nextFocusRight="@+id/qrUrlsParent"
-        android:nextFocusForward="@+id/qrUrlsParent"
-        />
-
-    <!-- MD 5 -->
-    <TextView
-        android:id="@+id/keyFingerprintMd5Label"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:focusable="false"
-        />
-    <TextView
-        android:id="@+id/keyFingerprintMd5TextView"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:typeface="monospace"
-        android:textIsSelectable="true"
-        android:selectAllOnFocus="true"
-        android:focusable="false"
-        />
-    <!-- SHA 1 -->
-    <TextView
-        android:id="@+id/keyFingerprintSha1Label"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:focusable="false"
-        />
-    <TextView
-        android:id="@+id/keyFingerprintSha1TextView"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:typeface="monospace"
-        android:textIsSelectable="true"
-        android:selectAllOnFocus="true"
-        android:focusable="false"
-        />
-    <!-- SHA 256 -->
-    <TextView
-        android:id="@+id/keyFingerprintSha256Label"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:focusable="false"
-        />
-    <TextView
-        android:id="@+id/keyFingerprintSha256TextView"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:typeface="monospace"
-        android:textIsSelectable="true"
-        android:selectAllOnFocus="true"
-        android:focusable="false"
-        android:layout_marginBottom="8dp"
-        />
+        android:nextFocusForward="@+id/qrUrlsParent" />
 
 </merge>

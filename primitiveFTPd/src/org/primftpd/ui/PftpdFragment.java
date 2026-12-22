@@ -36,7 +36,9 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.tabs.TabLayout;
+import android.content.res.ColorStateList;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -185,6 +187,37 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
 
         // create sample authorized_keys files
         new SampleAuthKeysFileCreator().createSampleAuthorizedKeysFiles(context);
+
+        // wire up Material 3 Expressive hero controls (absent on Leanback layout)
+        View heroCard = view.findViewById(R.id.heroStatusCard);
+        MaterialButton heroToggleBtn = view.findViewById(R.id.heroToggleServerBtn);
+        MaterialButton heroQrBtn = view.findViewById(R.id.heroQrBtn);
+        if (heroCard != null) {
+            ExpressiveMotion.springEnter(heroCard, 0L);
+        }
+        if (heroToggleBtn != null) {
+            ExpressiveMotion.attachSpringTouch(heroToggleBtn, 0.94f);
+            heroToggleBtn.setOnClickListener(v -> {
+                ExpressiveMotion.springPop(heroToggleBtn);
+                if (getActivity() instanceof MainTabsActivity) {
+                    MainTabsActivity activity = (MainTabsActivity) getActivity();
+                    boolean running = serversRunning != null && serversRunning.atLeastOneRunning();
+                    if (running) {
+                        activity.handleStop();
+                    } else {
+                        activity.handleStart();
+                    }
+                }
+            });
+        }
+        if (heroQrBtn != null) {
+            ExpressiveMotion.attachSpringTouch(heroQrBtn, 0.95f);
+            heroQrBtn.setOnClickListener(v -> {
+                if (getActivity() instanceof MainTabsActivity) {
+                    ((MainTabsActivity) getActivity()).openQrTab();
+                }
+            });
+        }
 
         return view;
     }
@@ -676,18 +709,11 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
         TextView textView = view.findViewById(textViewId);
         if (highlightMissing) {
             if (!hasPermission) {
-                textView.setBackgroundColor(Color.parseColor("#FF0000"));
+                textView.setBackgroundResource(R.drawable.bg_m3e_error_badge);
+                textView.setTextColor(MaterialColors.getColor(textView, com.google.android.material.R.attr.colorOnErrorContainer));
             } else {
-                Context context = getContext();
-                if (context != null) {
-                    TypedValue typedVal = new TypedValue();
-                    context.getTheme().resolveAttribute(
-                            android.R.attr.windowBackground,
-                            typedVal,
-                            true);
-                    int bgColor = typedVal.data;
-                    textView.setBackgroundColor(bgColor);
-                }
+                textView.setBackground(null);
+                textView.setTextColor(MaterialColors.getColor(textView, com.google.android.material.R.attr.colorOnSurface));
             }
         }
         String hasPermissionStr = getString(textId, hasPermission);
@@ -784,10 +810,8 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
         spannable.setSpan(new UnderlineSpan(), 0, text.length(), 0);
         showAllKeysFingerprints.setText(spannable);
         showAllKeysFingerprints.setOnClickListener(v -> {
-            TabLayout tabLayout = view.getRootView().findViewById(R.id.tabs);
-            TabLayout.Tab tab = tabLayout.getTabAt(vm.getFingerprintsFragmentTabIndex());
-            if (tab != null) {
-                tab.select();
+            if (getActivity() instanceof MainTabsActivity) {
+                ((MainTabsActivity) getActivity()).openFingerprintsScreen();
             }
         });
     }
@@ -898,7 +922,7 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
             atLeastOneRunning = running;
         }
 
-        // update fallback buttons
+        // update fallback buttons and M3 Expressive hero card
         View view = getView();
         if (view != null) {
             Button fallbackButtonToggle = view.findViewById(R.id.fallbackButtonToggleServer);
@@ -908,6 +932,36 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
                 } else {
                     fallbackButtonToggle.setText(R.string.startService);
                 }
+            }
+
+            MaterialButton heroToggleBtn = view.findViewById(R.id.heroToggleServerBtn);
+            TextView heroTitle = view.findViewById(R.id.heroStatusTitle);
+            TextView heroSubtitle = view.findViewById(R.id.heroStatusSubtitle);
+            if (heroToggleBtn != null) {
+                if (atLeastOneRunning) {
+                    heroToggleBtn.setText(R.string.stopService);
+                    heroToggleBtn.setIconResource(R.drawable.ic_m3_stop);
+                    int errorBg = MaterialColors.getColor(heroToggleBtn, androidx.appcompat.R.attr.colorError);
+                    int onError = MaterialColors.getColor(heroToggleBtn, com.google.android.material.R.attr.colorOnError);
+                    heroToggleBtn.setBackgroundTintList(ColorStateList.valueOf(errorBg));
+                    heroToggleBtn.setTextColor(onError);
+                    heroToggleBtn.setIconTint(ColorStateList.valueOf(onError));
+                } else {
+                    heroToggleBtn.setText(R.string.startService);
+                    heroToggleBtn.setIconResource(R.drawable.ic_m3_play);
+                    int primaryBg = MaterialColors.getColor(heroToggleBtn, androidx.appcompat.R.attr.colorPrimary);
+                    int onPrimary = MaterialColors.getColor(heroToggleBtn, com.google.android.material.R.attr.colorOnPrimary);
+                    heroToggleBtn.setBackgroundTintList(ColorStateList.valueOf(primaryBg));
+                    heroToggleBtn.setTextColor(onPrimary);
+                    heroToggleBtn.setIconTint(ColorStateList.valueOf(onPrimary));
+                }
+                ExpressiveMotion.springPop(heroToggleBtn);
+            }
+            if (heroTitle != null) {
+                heroTitle.setText(atLeastOneRunning ? R.string.status_running : R.string.status_stopped);
+            }
+            if (heroSubtitle != null) {
+                heroSubtitle.setText(atLeastOneRunning ? R.string.hero_subtitle_running : R.string.hero_subtitle_stopped);
             }
         }
     }

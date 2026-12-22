@@ -197,4 +197,24 @@
     <string-array name="prefHostkeyAlgosDefaults">
         <item>ed25519</item>
     </string-array>
+
+    <!-- Material 3 Expressive Navigation & Redesign Strings -->
+    <string name="nav_server">Server</string>
+    <string name="nav_qr">QR</string>
+    <string name="nav_tools">Tools</string>
+    <string name="tools_subtitle">Security keys, activity logs, storage cleanup, and app info</string>
+    <string name="tool_desc_client_actions">View recent client connections and file operations</string>
+    <string name="tool_desc_fingerprints">Inspect all SSH/SFTP host key fingerprints</string>
+    <string name="tool_desc_pubkeys">Manage authorized public keys for passwordless login</string>
+    <string name="tool_desc_clean_space">Clean temporary files and logs</string>
+    <string name="tool_desc_about">Version, licenses, and project details</string>
+    <string name="status_running">Server Running</string>
+    <string name="status_stopped">Server Stopped</string>
+    <string name="hero_subtitle_running">Clients can connect using the details below</string>
+    <string name="hero_subtitle_stopped">Tap start to begin sharing files over FTP / SFTP</string>
+    <string name="quick_qr_hint">Show QR code to connect quickly from another device</string>
+    <string name="credentials_label">Login &amp; Auth</string>
+    <string name="permissions_label">Permissions</string>
+    <string name="qr_card_title">Scan to Connect</string>
+    <string name="qr_card_subtitle">Point your FTP/SFTP client scanner at this code</string>
 </resources>

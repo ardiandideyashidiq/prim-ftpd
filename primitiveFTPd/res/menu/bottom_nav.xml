@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_server"
+        android:icon="@drawable/ic_m3_server"
+        android:title="@string/nav_server" />
+    <item
+        android:id="@+id/nav_qr"
+        android:icon="@drawable/ic_m3_qr"
+        android:title="@string/nav_qr" />
+    <item
+        android:id="@+id/nav_tools"
+        android:icon="@drawable/ic_m3_apps"
+        android:title="@string/nav_tools" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_m3_settings"
+        android:title="@string/prefs" />
+</menu>

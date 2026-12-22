@@ -1,10 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="blueIcon" type="color">#03A9F4</item>
-    <item name="blueIconDark" type="color">#0288d1</item>
-    <item name="blueIconAccent" type="color">#00b0ff</item>
-
+    <!-- Legacy color aliases kept for compatibility -->
+    <item name="blueIcon" type="color">#6C4FF5</item>
+    <item name="blueIconDark" type="color">#4A2ED1</item>
+    <item name="blueIconAccent" type="color">#F06292</item>
     <item name="black" type="color">#000000</item>
+
+    <!-- Material 3 Expressive Light Palette (from Design spec) -->
+    <color name="m3e_light_primary">#6C4FF5</color>
+    <color name="m3e_light_on_primary">#FFFFFF</color>
+    <color name="m3e_light_primary_container">#E3DBFF</color>
+    <color name="m3e_light_on_primary_container">#23005C</color>
+    <color name="m3e_light_secondary">#F06292</color>
+    <color name="m3e_light_on_secondary">#FFFFFF</color>
+    <color name="m3e_light_secondary_container">#26F06292</color>
+    <color name="m3e_light_on_secondary_container">#880E4F</color>
+    <color name="m3e_light_tertiary">#FF8A65</color>
+    <color name="m3e_light_on_tertiary">#000000</color>
+    <color name="m3e_light_background">#F7F2FF</color>
+    <color name="m3e_light_surface">#FBF8FF</color>
+    <color name="m3e_light_surface_container_low">#F3ECFF</color>
+    <color name="m3e_light_surface_container">#EFE7FF</color>
+    <color name="m3e_light_surface_container_high">#E8DEF9</color>
+    <color name="m3e_light_surface_variant">#E8DEF9</color>
+    <color name="m3e_light_on_surface">#1E1237</color>
+    <color name="m3e_light_on_surface_variant">#4D4165</color>
+    <color name="m3e_light_outline">#78659A</color>
+    <color name="m3e_light_outline_variant">#9978659A</color>
+    <color name="m3e_light_error">#D32F2F</color>
+    <color name="m3e_light_on_error">#FFFFFF</color>
+    <color name="m3e_light_error_container">#FFDAD6</color>
+    <color name="m3e_light_on_error_container">#410002</color>
+
+    <!-- Material 3 Expressive Dark Palette (from Design spec) -->
+    <color name="m3e_dark_primary">#AB47BC</color>
+    <color name="m3e_dark_on_primary">#FFFFFF</color>
+    <color name="m3e_dark_primary_container">#4A1A57</color>
+    <color name="m3e_dark_on_primary_container">#F3D9FA</color>
+    <color name="m3e_dark_secondary">#F06292</color>
+    <color name="m3e_dark_on_secondary">#FFFFFF</color>
+    <color name="m3e_dark_secondary_container">#3D1D2C</color>
+    <color name="m3e_dark_on_secondary_container">#FFD8E4</color>
+    <color name="m3e_dark_tertiary">#FF8A65</color>
+    <color name="m3e_dark_on_tertiary">#FFFFFF</color>
+    <color name="m3e_dark_background">#1E1234</color>
+    <color name="m3e_dark_surface">#2A1F40</color>
+    <color name="m3e_dark_surface_container_low">#24183A</color>
+    <color name="m3e_dark_surface_container">#2A1F40</color>
+    <color name="m3e_dark_surface_container_high">#35284E</color>
+    <color name="m3e_dark_surface_variant">#372A50</color>
+    <color name="m3e_dark_on_surface">#E1BEE7</color>
+    <color name="m3e_dark_on_surface_variant">#CBB3D1</color>
+    <color name="m3e_dark_outline">#8F79A6</color>
+    <color name="m3e_dark_outline_variant">#55426B</color>
+    <color name="m3e_dark_error">#FF5252</color>
+    <color name="m3e_dark_on_error">#FFFFFF</color>
+    <color name="m3e_dark_error_container">#601410</color>
+    <color name="m3e_dark_on_error_container">#F9DEDC</color>
+
+    <!-- Status accents -->
+    <color name="status_running_bg">#1F4CAF50</color>
+    <color name="status_running_fg">#2E7D32</color>
+    <color name="status_running_fg_dark">#81C784</color>
+    <color name="status_stopped_bg">#1F9E9E9E</color>
+    <color name="status_stopped_fg">#616161</color>
 
     <color name="widgetBackgroundDisabled">#999b9b9b</color>
     <color name="widgetBackgroundEnabled">#991dcc1c</color>

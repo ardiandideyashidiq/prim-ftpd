@@ -1,142 +1,180 @@
 <merge
     xmlns:android="http://schemas.android.com/apk/res/android"
-    >
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <LinearLayout
         android:orientation="vertical"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:baselineAligned="false">
 
         <!-- QuickShare Info -->
         <TextView
             android:id="@+id/quickShareInfo"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp"
-            android:focusable="false"
-        />
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_m3e_pill"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+            android:textColor="?attr/colorOnSecondaryContainer"
+            android:visibility="gone"
+            android:focusable="false" />
 
-        <!-- addresses / interfaces -->
-        <TextView
-            android:id="@+id/addressesLabel"
-            android:orientation="vertical"
-            android:layout_width="wrap_content"
+        <!-- Addresses / Interfaces -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp"
-            android:focusable="false"
-        />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_m3_wifi"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/addressesLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textStyle="bold"
+                android:focusable="false" />
+        </LinearLayout>
 
         <ProgressBar
             android:id="@+id/addressesLoading"
-            style="?android:attr/progressBarStyleLarge"
-            android:layout_width="fill_parent"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal" />
+            android:layout_gravity="center_horizontal"
+            android:layout_marginVertical="8dp" />
 
         <LinearLayout
             android:id="@+id/addressesContainer"
-            android:orientation="vertical"
-            android:layout_gravity="center_horizontal"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-        />
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_m3e_badge"
+            android:orientation="vertical"
+            android:padding="12dp" />
 
-        <!-- ports -->
+        <!-- Ports / Server State -->
         <TextView
             android:id="@+id/portsLabel"
-            android:orientation="vertical"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:textStyle="bold"
             android:layout_marginTop="16dp"
-            android:focusable="false"
-        />
-        <TextView
-            android:id="@+id/ftpTextView"
-            android:orientation="vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:textIsSelectable="true"
-            android:focusable="false"
-        />
-        <TextView
-            android:id="@+id/sftpTextView"
-            android:orientation="vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:textIsSelectable="true"
-            android:focusable="false"
-        />
+            android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:focusable="false" />
 
-        <!-- username / login / auth / in 2 columns -->
         <LinearLayout
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:baselineAligned="false"
-            android:layout_marginTop="16dp"
-            >
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-            <!-- left column -->
+            <TextView
+                android:id="@+id/ftpTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_m3e_badge"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                android:textIsSelectable="true"
+                android:focusable="false" />
+
+            <TextView
+                android:id="@+id/sftpTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_m3e_badge"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                android:textIsSelectable="true"
+                android:focusable="false" />
+        </LinearLayout>
+
+        <!-- Username / Login / Auth in 2 columns -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/credentials_label"
+            android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_m3e_badge"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="fill_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- user name -->
                 <TextView
                     android:id="@+id/usernameTextView"
-                    android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_height="wrap_content"
                     android:text="@string/usernameLabel"
-                    android:focusable="false"
-                    />
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:focusable="false" />
 
                 <TextView
                     android:id="@+id/pubKeyAuthTextView"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:focusable="false"
-                    />
-
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:focusable="false" />
             </LinearLayout>
 
-            <!-- right column -->
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="fill_parent"
-                android:layout_weight="2"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/anonymousLoginTextView"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:focusable="false"
-                    />
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:focusable="false" />
 
                 <TextView
                     android:id="@+id/passwordPresentTextView"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:focusable="false"
-                    />
-
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:focusable="false" />
             </LinearLayout>
-
         </LinearLayout>
     </LinearLayout>
 </merge>

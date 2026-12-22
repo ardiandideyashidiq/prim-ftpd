@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="widgetBackgroundRadius">8dp</dimen>
+    <dimen name="widgetBackgroundRadius">16dp</dimen>
+
+    <!-- Material 3 Expressive Shape Tokens -->
+    <dimen name="m3e_radius_small">8dp</dimen>
+    <dimen name="m3e_radius_medium">16dp</dimen>
+    <dimen name="m3e_radius_large">24dp</dimen>
+    <dimen name="m3e_radius_xl">28dp</dimen>
+    <dimen name="m3e_radius_pill">999dp</dimen>
+
+    <!-- Expressive Spacing & Sizing -->
+    <dimen name="m3e_screen_padding">16dp</dimen>
+    <dimen name="m3e_card_padding">20dp</dimen>
+    <dimen name="m3e_card_spacing">14dp</dimen>
+    <dimen name="m3e_hero_button_height">64dp</dimen>
+    <dimen name="m3e_button_height">52dp</dimen>
+    <dimen name="m3e_radio_min_height">52dp</dimen>
 </resources>

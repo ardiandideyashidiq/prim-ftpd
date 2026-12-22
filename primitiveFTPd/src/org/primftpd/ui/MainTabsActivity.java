@@ -5,10 +5,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -24,7 +26,8 @@ import org.primftpd.util.ServicesStartStopUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -34,20 +37,31 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.viewpager.widget.ViewPager;
 
 public class MainTabsActivity extends AppCompatActivity implements SharedPreferences.OnSharedPreferenceChangeListener {
 
-    protected static final String TAB_NAME_MAIN_UI = "pftpd";
-    protected static final String TAB_NAME_QR = "QR";
+    private static final String TAG_SERVER = "tab_server";
+    private static final String TAG_QR = "tab_qr";
+    private static final String TAG_TOOLS = "tab_tools";
+    private static final String TAG_SETTINGS = "tab_settings";
+
     private Logger logger = LoggerFactory.getLogger(getClass());
 
     protected MenuItem startIcon;
     protected MenuItem stopIcon;
 
-    private MainAdapter adapter;
+    private MaterialToolbar topToolbar;
+    private BottomNavigationView bottomNav;
+    private View fragmentContainer;
+
+    private Fragment serverFragment;
+    private Fragment qrFragment;
+    private Fragment toolsFragment;
+    private Fragment settingsFragment;
+    private Fragment activeRootFragment;
+
     SharedViewModel vm;
 
     protected PftpdFragment createPftpdFragment() {
@@ -58,10 +72,6 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
     public void onCreate(Bundle savedInstanceState) {
         logger.trace("onCreate()");
 
-        // EdgeToEdge on Android pre-15
-        // There are some serious insets listener issues on API 28/29,
-        // ViewPager2 also documents a serious bug when using API < 30.
-        // I haven't checked ViewPager v1... but migration to ViewPager2 is a TODO
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             EdgeToEdge.enable(this);
         }
@@ -72,59 +82,189 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
         }
 
         AppBarLayout appBarLayout = findViewById(R.id.app_bar);
-        TabLayout tabLayout = findViewById(R.id.tabs);
-        ViewPager viewPager = findViewById(R.id.view_pager);
-        tabLayout.setupWithViewPager(viewPager);
+        topToolbar = findViewById(R.id.top_toolbar);
+        fragmentContainer = findViewById(R.id.fragment_container);
+        bottomNav = findViewById(R.id.bottom_nav);
 
+        setSupportActionBar(topToolbar);
+
+        // Edge-to-edge padding for top app bar and bottom navigation bar
         ViewCompat.setOnApplyWindowInsetsListener(appBarLayout, (v, insetsCompat) -> {
-            final Insets insets = insetsCompat.getInsets(WindowInsetsCompat.Type.systemBars()
-                                                         | WindowInsetsCompat.Type.displayCutout());
-            v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            final Insets insets = insetsCompat.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(insets.left, insets.top, insets.right, 0);
+            return insetsCompat;
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insetsCompat) -> {
+            final Insets insets = insetsCompat.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(insets.left, 0, insets.right, insets.bottom);
             return insetsCompat;
         });
 
-        adapter = new MainAdapter(getSupportFragmentManager());
-        viewPager.setAdapter(adapter);
-
         vm = new ViewModelProvider(this).get(SharedViewModel.class);
         vm.init(this, logger);
-        vm.setLeanBack(false); // explicitly set to false, to avoid warning
+        vm.setLeanBack(false);
+        vm.setFingerprintsFragmentTabIndex(2);
 
-        adapter.addFragment(createPftpdFragment());
-        adapter.addFragment(new QrFragment());
-        adapter.addFragment(new CleanSpaceFragment());
-        adapter.addFragment(new ClientActionFragment());
-        adapter.addFragment(new KeysFingerprintsFragment());
-        vm.setFingerprintsFragmentTabIndex(adapter.getCount() - 1);
-        adapter.addFragment(new PubKeyAuthKeysFragment());
-        adapter.addFragment(new FtpPrefsFragment());
-        adapter.addFragment(new AboutFragment());
-        updateTabNames();
+        FragmentManager fm = getSupportFragmentManager();
+        if (savedInstanceState == null) {
+            serverFragment = createPftpdFragment();
+            qrFragment = new QrFragment();
+            toolsFragment = new ToolsFragment();
+            settingsFragment = new FtpPrefsFragment();
+
+            fm.beginTransaction()
+                    .add(R.id.fragment_container, settingsFragment, TAG_SETTINGS).hide(settingsFragment)
+                    .add(R.id.fragment_container, toolsFragment, TAG_TOOLS).hide(toolsFragment)
+                    .add(R.id.fragment_container, qrFragment, TAG_QR).hide(qrFragment)
+                    .add(R.id.fragment_container, serverFragment, TAG_SERVER)
+                    .commit();
+            activeRootFragment = serverFragment;
+        } else {
+            serverFragment = fm.findFragmentByTag(TAG_SERVER);
+            qrFragment = fm.findFragmentByTag(TAG_QR);
+            toolsFragment = fm.findFragmentByTag(TAG_TOOLS);
+            settingsFragment = fm.findFragmentByTag(TAG_SETTINGS);
+            if (serverFragment == null) serverFragment = createPftpdFragment();
+            if (qrFragment == null) qrFragment = new QrFragment();
+            if (toolsFragment == null) toolsFragment = new ToolsFragment();
+            if (settingsFragment == null) settingsFragment = new FtpPrefsFragment();
+            activeRootFragment = serverFragment;
+        }
+
+        fm.addOnBackStackChangedListener(this::syncToolbarWithBackStack);
+
+        topToolbar.setNavigationOnClickListener(v -> {
+            if (fm.getBackStackEntryCount() > 0) {
+                fm.popBackStack();
+            }
+        });
+
+        bottomNav.setOnItemSelectedListener(this::onBottomNavSelected);
+        bottomNav.setOnItemReselectedListener(item -> {
+            if (fm.getBackStackEntryCount() > 0) {
+                fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            }
+        });
+
+        // Apply subtle spring press feel to bottom navigation bar items
+        ExpressiveMotion.springEnter(bottomNav, 60L);
 
         // listen for events
         EventBus.getDefault().register(this);
 
         SharedPreferences prefs = LoadPrefsUtil.getPrefs(this);
         prefs.registerOnSharedPreferenceChangeListener(this);
+    }
 
-        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                CharSequence tabCharSeq = tab.getText();
-                if (tabCharSeq != null) {
-                    String tabText = tabCharSeq.toString();
-                    if (TAB_NAME_QR.equals(tabText)) {
-                        vm.updateQrCode();
-                    }
-                }
-            }
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-            }
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
+    private boolean onBottomNavSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        FragmentManager fm = getSupportFragmentManager();
+        if (fm.getBackStackEntryCount() > 0) {
+            fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        }
+
+        Fragment target;
+        String title;
+        if (id == R.id.nav_server) {
+            target = serverFragment;
+            title = getString(R.string.app_name);
+        } else if (id == R.id.nav_qr) {
+            target = qrFragment;
+            title = getString(R.string.nav_qr);
+            vm.updateQrCode();
+        } else if (id == R.id.nav_tools) {
+            target = toolsFragment;
+            title = getString(R.string.nav_tools);
+        } else if (id == R.id.nav_settings) {
+            target = settingsFragment;
+            title = getString(R.string.prefs);
+        } else {
+            return false;
+        }
+
+        switchToRootFragment(target, title);
+        return true;
+    }
+
+    private void switchToRootFragment(Fragment target, String title) {
+        if (target == null || target == activeRootFragment) {
+            return;
+        }
+        FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
+        if (activeRootFragment != null && activeRootFragment.isAdded()) {
+            tx.hide(activeRootFragment);
+        }
+        if (target.isAdded()) {
+            tx.show(target);
+        } else {
+            tx.add(R.id.fragment_container, target);
+        }
+        tx.commit();
+        activeRootFragment = target;
+
+        topToolbar.setTitle(title);
+        topToolbar.setNavigationIcon(null);
+        ExpressiveMotion.springSwitchIn(target.getView() != null ? target.getView() : fragmentContainer);
+    }
+
+    /**
+     * Opens a secondary tool fragment (e.g., Client Actions, Fingerprints, PubKeys, Clean Space, About)
+     * on top of the current tab with back-stack navigation and spring entrance animation.
+     */
+    public void openSecondaryFragment(Fragment fragment, String title) {
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction tx = fm.beginTransaction();
+        tx.setReorderingAllowed(true);
+        if (activeRootFragment != null && activeRootFragment.isAdded()) {
+            tx.hide(activeRootFragment);
+        }
+        tx.add(R.id.fragment_container, fragment);
+        tx.addToBackStack(title);
+        tx.commit();
+
+        topToolbar.setTitle(title);
+        topToolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        fragmentContainer.post(() -> {
+            if (fragment.getView() != null) {
+                ExpressiveMotion.springSwitchIn(fragment.getView());
             }
         });
+    }
+
+    public void openQrTab() {
+        if (bottomNav != null) {
+            bottomNav.setSelectedItemId(R.id.nav_qr);
+        }
+    }
+
+    public void openFingerprintsScreen() {
+        openSecondaryFragment(new KeysFingerprintsFragment(), getString(R.string.iconKeysFingerprints));
+    }
+
+    private void syncToolbarWithBackStack() {
+        FragmentManager fm = getSupportFragmentManager();
+        int count = fm.getBackStackEntryCount();
+        if (count > 0) {
+            String name = fm.getBackStackEntryAt(count - 1).getName();
+            topToolbar.setTitle(name != null ? name : getString(R.string.nav_tools));
+            topToolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        } else {
+            topToolbar.setNavigationIcon(null);
+            int selected = bottomNav.getSelectedItemId();
+            if (selected == R.id.nav_qr) {
+                topToolbar.setTitle(getString(R.string.nav_qr));
+            } else if (selected == R.id.nav_tools) {
+                topToolbar.setTitle(getString(R.string.nav_tools));
+            } else if (selected == R.id.nav_settings) {
+                topToolbar.setTitle(getString(R.string.prefs));
+            } else {
+                topToolbar.setTitle(getString(R.string.app_name));
+            }
+        }
     }
 
     @Override
@@ -134,78 +274,6 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
 
         SharedPreferences prefs = LoadPrefsUtil.getPrefs(this);
         prefs.unregisterOnSharedPreferenceChangeListener(this);
-    }
-
-    private void updateTabNames() {
-        SharedPreferences prefs = LoadPrefsUtil.getPrefs(this);
-        boolean tabNames = prefs.getBoolean(
-                LoadPrefsUtil.PREF_KEY_SHOW_TAB_NAMES,
-                false);
-        adapter.clearTitles();
-        adapter.addTitle(TAB_NAME_MAIN_UI);
-        adapter.addTitle(TAB_NAME_QR);
-
-        TabLayout tabLayout = findViewById(R.id.tabs);
-        if (tabNames) {
-            adapter.addTitle("\uD83D\uDDD1 " + getText(R.string.iconCleanSpace));
-            adapter.addTitle("\uD83D\uDDD2 " + getText(R.string.clientActionsLabel));
-            adapter.addTitle("\uD83D\uDD11 " + getText(R.string.iconKeysFingerprints));
-            adapter.addTitle("\uD83D\uDD10 " + getText(R.string.pubkeyAuthKeysHeading));
-            adapter.addTitle("⚙ " + getText(R.string.prefs));
-            adapter.addTitle("\uD83D\uDE4F " + getText(R.string.iconAbout));
-
-            tabLayout.setTabMode(TabLayout.MODE_SCROLLABLE);
-        } else {
-            adapter.addTitle("\uD83D\uDDD1");
-            adapter.addTitle("\uD83D\uDDD2");
-            adapter.addTitle("\uD83D\uDD11");
-            adapter.addTitle("\uD83D\uDD10");
-            adapter.addTitle("⚙");
-            adapter.addTitle("\uD83D\uDE4F");
-
-            tabLayout.setTabMode(TabLayout.MODE_FIXED);
-        }
-        adapter.notifyDataSetChanged();
-    }
-
-    private class MainAdapter extends FragmentPagerAdapter {
-        ArrayList<Fragment> fragments = new ArrayList<>();
-        ArrayList<CharSequence> titles = new ArrayList<>();
-
-        protected void addFragment(Fragment fragment) {
-            fragments.add(fragment);
-        }
-
-        protected void clearTitles() {
-            titles.clear();
-        }
-
-        protected void addTitle(String title) {
-            titles.add(title);
-        }
-
-        public MainAdapter(FragmentManager supportFragmentManager) {
-            super(supportFragmentManager);
-        }
-
-        @Override
-        @NonNull
-        public Fragment getItem(int position) {
-            logger.trace("getItem({})", position);
-            return fragments.get(position);
-        }
-
-        @Override
-        public int getCount() {
-            //logger.trace("getCount()"); // don't log this as it gets called too often
-            return fragments.size();
-        }
-
-        @Override
-        public CharSequence getPageTitle(int position) {
-            logger.trace("getPageTitle({})", position);
-            return titles.get(position);
-        }
     }
 
     @Override
@@ -224,7 +292,6 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
         startIcon = menu.findItem(R.id.menu_start);
         stopIcon = menu.findItem(R.id.menu_stop);
 
-        // at least required on app start
         updateButtonStates();
 
         return true;
@@ -235,12 +302,10 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
 
         boolean atLeastOneRunning = ServicesStartStopUtil.checkServicesRunning(this).atLeastOneRunning();
 
-        // remove status bar notification if server not running
         if (!atLeastOneRunning) {
             NotificationUtil.removeStatusbarNotification(this);
         }
 
-        // action bar icons
         if (startIcon == null || stopIcon == null) {
             return;
         }
@@ -266,13 +331,13 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
         logger.trace("handleStart()");
 
         ServicesStartStopUtil.startServers(this,
-                                           vm.getPrefsBean(),
-                                           vm.getKeyFingerprintProvider(),
-                                           getSupportFragmentManager(),
-                                           vm.getChosenIp());
+                vm.getPrefsBean(),
+                vm.getKeyFingerprintProvider(),
+                getSupportFragmentManager(),
+                vm.getChosenIp());
     }
 
-    protected void handleStop() {
+    public void handleStop() {
         logger.trace("handleStop()");
         ServicesStartStopUtil.stopServers(this);
     }
@@ -295,9 +360,6 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
         if (LoadPrefsUtil.PREF_KEY_LOGGING.equals(key)) {
             handleLoggingPref();
         }
-        if (LoadPrefsUtil.PREF_KEY_SHOW_TAB_NAMES.equals(key)) {
-            updateTabNames();
-        }
         if (LoadPrefsUtil.PREF_KEY_HOSTKEY_ALGOS.equals(key)) {
             GenKeysAskDialogFragment askDiag = new GenKeysAskDialogFragment();
             askDiag.show(getSupportFragmentManager(), PftpdFragment.DIALOG_TAG);
@@ -313,14 +375,12 @@ public class MainTabsActivity extends AppCompatActivity implements SharedPrefere
         boolean recreateLogger = activeLogging != logging;
 
         if (recreateLogger) {
-            // re-create own log and log of relevant fragments, don't care about other classes
             LogController.setActiveConfig(this, logging);
             this.logger = LoggerFactory.getLogger(getClass());
             logger.debug("changed logging");
 
-            int cnt = adapter.getCount();
-            for (int i = 0; i < cnt; i++) {
-                Fragment fragment = adapter.getItem(i);
+            List<Fragment> roots = Arrays.asList(serverFragment, qrFragment, toolsFragment, settingsFragment);
+            for (Fragment fragment : roots) {
                 if (fragment instanceof RecreateLogger) {
                     ((RecreateLogger) fragment).recreateLogger();
                 }

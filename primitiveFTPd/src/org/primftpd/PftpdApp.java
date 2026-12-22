@@ -2,6 +2,8 @@ package org.primftpd;
 
 import android.app.Application;
 
+import com.google.android.material.color.DynamicColors;
+
 import org.primftpd.log.LogController;
 import java.security.Security;
 
@@ -16,6 +18,7 @@ public class PftpdApp extends Application {
     public void onCreate() {
         super.onCreate();
 
+        DynamicColors.applyToActivitiesIfAvailable(this);
         LogController.init(getApplicationContext());
     }
 }
